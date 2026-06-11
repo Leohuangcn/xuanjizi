@@ -1,0 +1,339 @@
+{
+  "solar_date": "1991-8-15",
+  "lunar_date": "一九九一年七月初六",
+  "chinese_date": "辛未 丙申 丁巳 辛丑",
+  "gender": "男",
+  "hour_index": 1,
+  "five_elements": "金四局",
+  "soul_palace_branch": "未",
+  "body_palace_branch": "酉",
+  "year_mutagens": [
+    {
+      "star": "太阳",
+      "mutagen": "化权",
+      "palace": "疾厄宫",
+      "branch": "寅"
+    },
+    {
+      "star": "巨门",
+      "mutagen": "化禄",
+      "palace": "疾厄宫",
+      "branch": "寅"
+    },
+    {
+      "star": "文曲",
+      "mutagen": "化科",
+      "palace": "夫妻宫",
+      "branch": "巳"
+    },
+    {
+      "star": "文昌",
+      "mutagen": "化忌",
+      "palace": "福德宫",
+      "branch": "酉"
+    }
+  ],
+  "empty_palaces": [
+    "午",
+    "未",
+    "申",
+    "戌"
+  ],
+  "palaces": [
+    {
+      "name": "疾厄宫",
+      "heavenly_stem": "庚",
+      "earthly_branch": "寅",
+      "dizhi": "庚寅",
+      "major_stars": [
+        "太阳",
+        "巨门"
+      ],
+      "minor_stars": [
+        "天钺"
+      ],
+      "adjective_stars": [
+        "天喜",
+        "解神",
+        "天才",
+        "天巫",
+        "阴煞"
+      ],
+      "mutagens": [
+        {
+          "star": "太阳",
+          "mutagen": "权"
+        },
+        {
+          "star": "巨门",
+          "mutagen": "禄"
+        }
+      ],
+      "is_empty": false,
+      "decadal_range": "54-63",
+      "decadal_dizhi": "庚寅",
+      "tags": [],
+      "index": 0
+    },
+    {
+      "name": "财帛宫",
+      "heavenly_stem": "辛",
+      "earthly_branch": "卯",
+      "dizhi": "辛卯",
+      "major_stars": [
+        "天相"
+      ],
+      "minor_stars": [],
+      "adjective_stars": [
+        "三台",
+        "凤阁",
+        "封诰",
+        "蜚廉",
+        "天刑"
+      ],
+      "mutagens": [],
+      "is_empty": false,
+      "decadal_range": "44-53",
+      "decadal_dizhi": "辛卯",
+      "tags": [],
+      "index": 1
+    },
+    {
+      "name": "子女宫",
+      "heavenly_stem": "壬",
+      "earthly_branch": "辰",
+      "dizhi": "壬辰",
+      "major_stars": [
+        "天机",
+        "天梁"
+      ],
+      "minor_stars": [
+        "右弼"
+      ],
+      "adjective_stars": [
+        "天寿",
+        "天德",
+        "截路",
+        "寡宿"
+      ],
+      "mutagens": [],
+      "is_empty": false,
+      "decadal_range": "34-43",
+      "decadal_dizhi": "壬辰",
+      "tags": [],
+      "index": 2
+    },
+    {
+      "name": "夫妻宫",
+      "heavenly_stem": "癸",
+      "earthly_branch": "巳",
+      "dizhi": "癸巳",
+      "major_stars": [
+        "紫微",
+        "七杀"
+      ],
+      "minor_stars": [
+        "文曲",
+        "天马"
+      ],
+      "adjective_stars": [
+        "天福",
+        "空亡"
+      ],
+      "mutagens": [
+        {
+          "star": "文曲",
+          "mutagen": "科"
+        }
+      ],
+      "is_empty": false,
+      "decadal_range": "24-33",
+      "decadal_dizhi": "癸巳",
+      "tags": [],
+      "index": 3
+    },
+    {
+      "name": "兄弟宫",
+      "heavenly_stem": "甲",
+      "earthly_branch": "午",
+      "dizhi": "甲午",
+      "major_stars": [],
+      "minor_stars": [
+        "天魁"
+      ],
+      "adjective_stars": [
+        "天厨"
+      ],
+      "mutagens": [],
+      "is_empty": true,
+      "decadal_range": "14-23",
+      "decadal_dizhi": "甲午",
+      "tags": [],
+      "index": 4
+    },
+    {
+      "name": "命宫",
+      "heavenly_stem": "乙",
+      "earthly_branch": "未",
+      "dizhi": "乙未",
+      "major_stars": [],
+      "minor_stars": [],
+      "adjective_stars": [
+        "天姚",
+        "台辅",
+        "华盖"
+      ],
+      "mutagens": [],
+      "is_empty": true,
+      "decadal_range": "4-13",
+      "decadal_dizhi": "乙未",
+      "tags": [
+        "命宫"
+      ],
+      "index": 5
+    },
+    {
+      "name": "父母宫",
+      "heavenly_stem": "丙",
+      "earthly_branch": "申",
+      "dizhi": "丙申",
+      "major_stars": [],
+      "minor_stars": [
+        "陀罗"
+      ],
+      "adjective_stars": [
+        "红鸾",
+        "天空",
+        "孤辰"
+      ],
+      "mutagens": [],
+      "is_empty": true,
+      "decadal_range": "114-123",
+      "decadal_dizhi": "丙申",
+      "tags": [],
+      "index": 6
+    },
+    {
+      "name": "福德宫",
+      "heavenly_stem": "丁",
+      "earthly_branch": "酉",
+      "dizhi": "丁酉",
+      "major_stars": [
+        "廉贞",
+        "破军"
+      ],
+      "minor_stars": [
+        "文昌",
+        "禄存"
+      ],
+      "adjective_stars": [
+        "天贵",
+        "天官"
+      ],
+      "mutagens": [
+        {
+          "star": "文昌",
+          "mutagen": "忌"
+        }
+      ],
+      "is_empty": false,
+      "decadal_range": "104-113",
+      "decadal_dizhi": "丁酉",
+      "tags": [
+        "身宫"
+      ],
+      "index": 7
+    },
+    {
+      "name": "田宅宫",
+      "heavenly_stem": "戊",
+      "earthly_branch": "戌",
+      "dizhi": "戊戌",
+      "major_stars": [],
+      "minor_stars": [
+        "左辅",
+        "火星",
+        "地空",
+        "擎羊"
+      ],
+      "adjective_stars": [],
+      "mutagens": [],
+      "is_empty": true,
+      "decadal_range": "94-103",
+      "decadal_dizhi": "戊戌",
+      "tags": [],
+      "index": 8
+    },
+    {
+      "name": "官禄宫",
+      "heavenly_stem": "己",
+      "earthly_branch": "亥",
+      "dizhi": "己亥",
+      "major_stars": [
+        "天府"
+      ],
+      "minor_stars": [
+        "铃星"
+      ],
+      "adjective_stars": [
+        "八座",
+        "龙池",
+        "天月",
+        "旬空",
+        "天哭"
+      ],
+      "mutagens": [],
+      "is_empty": false,
+      "decadal_range": "84-93",
+      "decadal_dizhi": "己亥",
+      "tags": [],
+      "index": 9
+    },
+    {
+      "name": "交友宫",
+      "heavenly_stem": "庚",
+      "earthly_branch": "子",
+      "dizhi": "庚子",
+      "major_stars": [
+        "天同",
+        "太阴"
+      ],
+      "minor_stars": [
+        "地劫"
+      ],
+      "adjective_stars": [
+        "咸池",
+        "月德",
+        "天伤"
+      ],
+      "mutagens": [],
+      "is_empty": false,
+      "decadal_range": "74-83",
+      "decadal_dizhi": "庚子",
+      "tags": [],
+      "index": 10
+    },
+    {
+      "name": "迁移宫",
+      "heavenly_stem": "辛",
+      "earthly_branch": "丑",
+      "dizhi": "辛丑",
+      "major_stars": [
+        "武曲",
+        "贪狼"
+      ],
+      "minor_stars": [],
+      "adjective_stars": [
+        "恩光",
+        "破碎",
+        "天虚"
+      ],
+      "mutagens": [],
+      "is_empty": false,
+      "decadal_range": "64-73",
+      "decadal_dizhi": "辛丑",
+      "tags": [],
+      "index": 11
+    }
+  ]
+}

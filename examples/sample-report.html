@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>元亨利贞 · 辛未年丑时</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C8A96E;
+    --gold-light: #E8C97E;
+    --gold-dim: #8B7245;
+    --crimson: #9B2335;
+    --crimson-bright: #C42B3F;
+    --ink: #0A0A0F;
+    --ink-mid: #12121A;
+    --ink-light: #1C1C2A;
+    --ivory: #F2EBD9;
+    --ivory-dim: #B8AA90;
+    --teal: #3B7A85;
+    --teal-light: #5BA8B5;
+    --glass-bg: linear-gradient(135deg, rgba(255,255,255,0.14), rgba(255,255,255,0.045) 42%, rgba(255,255,255,0.025));
+    --glass-bg-deep: linear-gradient(145deg, rgba(255,255,255,0.11), rgba(18,18,26,0.54) 46%, rgba(255,255,255,0.025));
+    --glass-border: rgba(255,255,255,0.18);
+    --glass-shadow: 0 18px 55px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.18);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--ink);
+    color: var(--ivory);
+    font-family: 'Noto Serif SC', serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 20%, rgba(60,40,100,0.3) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 80%, rgba(40,20,60,0.4) 0%, transparent 60%),
+      radial-gradient(ellipse at 50% 0%, rgba(155,35,53,0.1) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.4;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  .header {
+    text-align: center;
+    padding: 60px 0 40px;
+    animation: fadeDown 1s ease both;
+  }
+
+  .header-eyebrow {
+    font-size: 11px;
+    letter-spacing: 6px;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .header-title {
+    font-family: 'Ma Shan Zheng', 'STXingkai', 'Xingkai SC', 'Hiragino Mincho ProN', 'KaiTi', cursive;
+    font-size: clamp(34px, 7vw, 68px);
+    color: var(--gold);
+    line-height: 1.16;
+    margin-bottom: 8px;
+    letter-spacing: 4px;
+    text-shadow: 0 0 40px rgba(200,169,110,0.3);
+  }
+
+  .header-sub {
+    font-size: 13px;
+    color: var(--ivory-dim);
+    letter-spacing: 3px;
+    margin-top: 12px;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 32px 0;
+    opacity: 0.4;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold));
+  }
+  .divider::after { background: linear-gradient(to left, transparent, var(--gold)); }
+  .divider span { font-size: 14px; color: var(--gold); }
+
+  .info-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    margin-bottom: 48px;
+    animation: fadeUp 1s 0.2s ease both;
+    overflow: hidden;
+    box-shadow: var(--glass-shadow);
+  }
+
+  .info-cell {
+    background: var(--glass-bg);
+    padding: 20px 16px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(22px) saturate(170%);
+    -webkit-backdrop-filter: blur(22px) saturate(170%);
+  }
+
+  .info-cell-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gold-dim);
+    margin-bottom: 8px;
+  }
+
+  .info-cell-value {
+    font-size: 16px;
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  .section-title {
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(200,169,110,0.2);
+  }
+
+  .palace-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(4, auto);
+    gap: 1px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    margin-bottom: 48px;
+    animation: fadeUp 1s 0.3s ease both;
+    overflow: hidden;
+    box-shadow: var(--glass-shadow);
+  }
+
+  .palace {
+    background: var(--glass-bg-deep);
+    padding: 14px 12px;
+    min-height: 100px;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(20px) saturate(165%);
+    -webkit-backdrop-filter: blur(20px) saturate(165%);
+    transition: background 0.3s, box-shadow 0.3s, border-color 0.3s;
+  }
+
+  .palace:hover {
+    background: linear-gradient(145deg, rgba(255,255,255,0.18), rgba(28,28,42,0.58));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 10px 28px rgba(0,0,0,0.22);
+  }
+
+  .palace.active {
+    background: linear-gradient(145deg, rgba(155,35,53,0.28), rgba(255,255,255,0.06));
+    border: 1px solid rgba(255,130,130,0.36);
+    margin: -1px;
+    z-index: 2;
+  }
+
+  .palace.current-limit {
+    background: linear-gradient(145deg, rgba(59,122,133,0.26), rgba(255,255,255,0.06));
+    border: 1px solid rgba(120,220,235,0.32);
+    margin: -1px;
+    z-index: 2;
+  }
+
+  .palace-name {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--ivory-dim);
+    margin-bottom: 8px;
+    opacity: 0.6;
+  }
+
+  .palace-dizhi {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 11px;
+    color: var(--gold-dim);
+    opacity: 0.5;
+  }
+
+  .palace-stars {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 4px;
+  }
+
+  .star {
+    font-size: 13px;
+    color: var(--ivory);
+    font-weight: 600;
+  }
+
+  .star.main { color: var(--gold); font-size: 14px; }
+  .star.four-hua { color: var(--crimson-bright); font-size: 11px; }
+  .star.empty { color: var(--ivory-dim); opacity: 0.3; font-size: 11px; font-style: italic; }
+
+  .palace-badge {
+    display: inline-block;
+    font-size: 9px;
+    padding: 2px 6px;
+    border-radius: 1px;
+    margin-top: 6px;
+    letter-spacing: 1px;
+  }
+  .badge-ming { background: rgba(155,35,53,0.3); color: #FF6B6B; border: 1px solid rgba(155,35,53,0.5); }
+  .badge-limit { background: rgba(59,122,133,0.3); color: var(--teal-light); border: 1px solid rgba(59,122,133,0.5); }
+  .badge-body { background: rgba(100,120,200,0.3); color: #7BA8F0; border: 1px solid rgba(100,120,200,0.5); }
+
+  .palace-center {
+    grid-column: 2 / 4;
+    grid-row: 2 / 4;
+    background: linear-gradient(145deg, rgba(255,255,255,0.13), rgba(10,10,15,0.58));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    position: relative;
+    border: 1px solid var(--glass-border);
+    overflow: hidden;
+    backdrop-filter: blur(24px) saturate(165%);
+    -webkit-backdrop-filter: blur(24px) saturate(165%);
+  }
+
+  .center-bagua {
+    font-size: 48px;
+    opacity: 0.15;
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  .center-title {
+    font-family: 'Ma Shan Zheng', serif;
+    font-size: 22px;
+    color: var(--gold);
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .center-info {
+    font-size: 11px;
+    color: var(--ivory-dim);
+    text-align: center;
+    line-height: 2;
+    position: relative;
+    z-index: 1;
+  }
+
+  .four-hua-bar {
+    display: flex;
+    gap: 2px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hua-tag {
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 1px;
+    letter-spacing: 1px;
+  }
+  .hua-lu { background: rgba(100,180,80,0.15); color: #7CCC60; border: 1px solid rgba(100,180,80,0.3); }
+  .hua-quan { background: rgba(200,169,110,0.15); color: var(--gold); border: 1px solid rgba(200,169,110,0.3); }
+  .hua-ke { background: rgba(80,120,200,0.15); color: #7BA8F0; border: 1px solid rgba(80,120,200,0.3); }
+  .hua-ji { background: rgba(155,35,53,0.2); color: #FF6B6B; border: 1px solid rgba(155,35,53,0.4); }
+
+  .reading-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 48px;
+    animation: fadeUp 1s 0.5s ease both;
+  }
+
+  .reading-card {
+    background: var(--glass-bg-deep);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(24px) saturate(170%);
+    -webkit-backdrop-filter: blur(24px) saturate(170%);
+  }
+
+  .reading-card::before {
+    content: attr(data-num);
+    position: absolute;
+    right: 16px;
+    top: 12px;
+    font-family: 'Ma Shan Zheng', serif;
+    font-size: 48px;
+    color: var(--gold);
+    opacity: 0.06;
+  }
+
+  .reading-card.full { grid-column: 1 / -1; }
+  .reading-card.highlight { border-color: rgba(255,130,130,0.34); background: linear-gradient(145deg, rgba(155,35,53,0.18), rgba(255,255,255,0.055)); }
+  .reading-card.teal-highlight { border-color: rgba(120,220,235,0.3); background: linear-gradient(145deg, rgba(59,122,133,0.18), rgba(255,255,255,0.055)); }
+
+  .card-title {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--gold-dim);
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+
+  .card-stars-badge {
+    font-size: 18px;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .card-body {
+    font-size: 13.5px;
+    line-height: 2;
+    color: var(--ivory-dim);
+  }
+
+  .card-body strong { color: var(--ivory); font-weight: 600; }
+  .card-body em { color: var(--gold); font-style: normal; }
+  .card-body .warn { color: #FF8C60; }
+  .card-body .good { color: #7CCC60; }
+
+  .prob-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .prob-label { font-size: 11px; color: var(--ivory-dim); width: 80px; flex-shrink: 0; }
+  .prob-track {
+    flex: 1;
+    height: 3px;
+    background: rgba(200,169,110,0.1);
+    border-radius: 2px;
+  }
+  .prob-fill {
+    height: 100%;
+    background: linear-gradient(to right, var(--gold-dim), var(--gold));
+    border-radius: 2px;
+  }
+  .prob-pct { font-size: 12px; color: var(--gold); width: 36px; text-align: right; flex-shrink: 0; }
+
+  .hand-section {
+    background: var(--glass-bg-deep);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 48px;
+    animation: fadeUp 1s 0.6s ease both;
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(24px) saturate(165%);
+    -webkit-backdrop-filter: blur(24px) saturate(165%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hand-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 20px;
+  }
+
+  .hand-card {
+    padding: 16px;
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hand-card-title {
+    font-size: 12px;
+    color: var(--gold);
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+  }
+
+  .hand-card-body {
+    font-size: 12px;
+    color: var(--ivory-dim);
+    line-height: 1.9;
+  }
+
+  .conflict-tag {
+    display: inline-block;
+    font-size: 9px;
+    padding: 2px 8px;
+    border-radius: 1px;
+    margin-top: 6px;
+    letter-spacing: 1px;
+  }
+  .match { background: rgba(80,180,80,0.15); color: #7CCC60; border: 1px solid rgba(80,180,80,0.3); }
+  .conflict { background: rgba(200,100,50,0.15); color: #FF9060; border: 1px solid rgba(200,100,50,0.3); }
+
+  .calibration {
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    padding: 32px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(200,169,110,0.045), rgba(59,122,133,0.08));
+    margin-bottom: 48px;
+    animation: fadeUp 1s 0.7s ease both;
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(24px) saturate(165%);
+    -webkit-backdrop-filter: blur(24px) saturate(165%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cal-title {
+    font-family: 'Ma Shan Zheng', serif;
+    font-size: 22px;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .cal-desc {
+    font-size: 12px;
+    color: var(--ivory-dim);
+    margin-bottom: 24px;
+    letter-spacing: 1px;
+  }
+
+  .cal-questions {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .cal-q {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 14px 16px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .info-cell::after,
+  .palace::after,
+  .palace-center::after,
+  .reading-card::after,
+  .hand-section::after,
+  .hand-card::after,
+  .calibration::after,
+  .cal-q::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(135deg, rgba(255,255,255,0.24), rgba(255,255,255,0.04) 32%, transparent 58%),
+      radial-gradient(circle at 18% 8%, rgba(255,255,255,0.18), transparent 28%);
+    opacity: 0.5;
+    mix-blend-mode: screen;
+  }
+
+  .info-cell > *,
+  .palace > *,
+  .palace-center > *,
+  .reading-card > *,
+  .hand-section > *,
+  .hand-card > *,
+  .calibration > *,
+  .cal-q > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .cal-num {
+    font-size: 18px;
+    color: rgba(200,169,110,0.3);
+    font-weight: 700;
+    flex-shrink: 0;
+    width: 28px;
+    font-family: 'Ma Shan Zheng', serif;
+  }
+
+  .cal-text {
+    font-size: 14px;
+    color: var(--ivory);
+    line-height: 1.8;
+    padding-top: 2px;
+  }
+
+  .cal-text span {
+    font-size: 11px;
+    color: var(--ivory-dim);
+    display: block;
+    margin-top: 4px;
+  }
+
+  .footer {
+    text-align: center;
+    padding: 40px 0;
+    animation: fadeUp 1s 0.8s ease both;
+  }
+
+  .footer-quote {
+    font-family: 'Ma Shan Zheng', serif;
+    font-size: 18px;
+    color: rgba(200,169,110,0.4);
+    letter-spacing: 4px;
+    line-height: 2;
+  }
+
+  .footer-note {
+    font-size: 11px;
+    color: rgba(200,169,110,0.2);
+    margin-top: 12px;
+    letter-spacing: 2px;
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 620px) {
+    .reading-grid { grid-template-columns: 1fr; }
+    .hand-grid { grid-template-columns: 1fr 1fr; }
+    .info-bar { grid-template-columns: 1fr 1fr; }
+    .palace-grid { grid-template-columns: repeat(3, 1fr); font-size: 12px; }
+    .palace-center { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-eyebrow">玄机子 · 紫微斗数 × 子平八字 × 术数合参</div>
+    <div class="header-title">元亨利贞</div>
+    <div class="header-sub">一九九一年七月初六 · 丑时 · 男命</div>
+  </div>
+
+  <!-- INFO BAR -->
+  <div class="info-bar">
+    <div class="info-cell">
+      <div class="info-cell-label">五 行 局</div>
+      <div class="info-cell-value">金四局</div>
+    </div>
+    <div class="info-cell">
+      <div class="info-cell-label">命 宫</div>
+      <div class="info-cell-value">未宫</div>
+    </div>
+    <div class="info-cell">
+      <div class="info-cell-label">命 主 星</div>
+      <div class="info-cell-value">空宫（借对宫星曜）</div>
+    </div>
+    <div class="info-cell">
+      <div class="info-cell-label">当 前 大 限</div>
+      <div class="info-cell-value">34-43岁</div>
+    </div>
+  </div>
+
+  <!-- PALACE GRID -->
+  <div class="section-title">十二宫位分布</div>
+  <div class="palace-grid">
+    <div class="palace">
+      <div class="palace-name">夫妻宫</div>
+      <div class="palace-dizhi">巳</div>
+      <div class="palace-stars"><span class="star main">紫微</span>
+<span class="star main">七杀</span>
+<span class="star">文曲</span>
+<span class="star four-hua">文曲科★</span>
+<span class="star">天马</span>
+</div>
+      
+    </div>
+    <div class="palace current-limit">
+      <div class="palace-name">兄弟宫</div>
+      <div class="palace-dizhi">午</div>
+      <div class="palace-stars"><span class="star empty">空宫</span>
+</div>
+      <div class="palace-badge badge-limit">当前大限</div>
+
+    </div>
+    <div class="palace active">
+      <div class="palace-name">命宫</div>
+      <div class="palace-dizhi">未</div>
+      <div class="palace-stars"><span class="star empty">空宫</span>
+</div>
+      <div class="palace-badge badge-ming">命宫</div>
+
+    </div>
+    <div class="palace">
+      <div class="palace-name">父母宫</div>
+      <div class="palace-dizhi">申</div>
+      <div class="palace-stars"><span class="star empty">空宫</span>
+</div>
+      
+    </div>
+    <div class="palace">
+      <div class="palace-name">子女宫</div>
+      <div class="palace-dizhi">辰</div>
+      <div class="palace-stars"><span class="star main">天机</span>
+<span class="star main">天梁</span>
+<span class="star">右弼</span>
+</div>
+      
+    </div>
+    <div class="palace">
+      <div class="palace-name">福德宫</div>
+      <div class="palace-dizhi">酉</div>
+      <div class="palace-stars"><span class="star main">廉贞</span>
+<span class="star main">破军</span>
+<span class="star">文昌</span>
+<span class="star four-hua">文昌忌★</span>
+<span class="star">禄存</span>
+</div>
+      <div class="palace-badge badge-body">身宫</div>
+
+    </div>
+    <div class="palace">
+      <div class="palace-name">财帛宫</div>
+      <div class="palace-dizhi">卯</div>
+      <div class="palace-stars"><span class="star main">天相</span>
+</div>
+      
+    </div>
+    <div class="palace">
+      <div class="palace-name">田宅宫</div>
+      <div class="palace-dizhi">戌</div>
+      <div class="palace-stars"><span class="star empty">空宫</span>
+</div>
+      
+    </div>
+    <div class="palace">
+      <div class="palace-name">疾厄宫</div>
+      <div class="palace-dizhi">寅</div>
+      <div class="palace-stars"><span class="star main">太阳</span>
+<span class="star four-hua">太阳权</span>
+<span class="star main">巨门</span>
+<span class="star four-hua">巨门禄</span>
+<span class="star">天钺</span>
+</div>
+      
+    </div>
+    <div class="palace">
+      <div class="palace-name">迁移宫</div>
+      <div class="palace-dizhi">丑</div>
+      <div class="palace-stars"><span class="star main">武曲</span>
+<span class="star main">贪狼</span>
+</div>
+      
+    </div>
+    <div class="palace">
+      <div class="palace-name">交友宫</div>
+      <div class="palace-dizhi">子</div>
+      <div class="palace-stars"><span class="star main">天同</span>
+<span class="star main">太阴</span>
+<span class="star">地劫</span>
+</div>
+      
+    </div>
+    <div class="palace">
+      <div class="palace-name">官禄宫</div>
+      <div class="palace-dizhi">亥</div>
+      <div class="palace-stars"><span class="star main">天府</span>
+<span class="star">铃星</span>
+</div>
+      
+    </div>
+
+    <!-- CENTER -->
+    <div class="palace-center">
+      <div class="center-bagua">☯</div>
+      <div class="center-title">辛未生人</div>
+      <div class="center-info">
+        公历 1991-8-15<br>
+        农历 一九九一年七月初六<br>
+        丑时生 · 金四局
+      </div>
+      <div class="four-hua-bar">
+        <span class="hua-tag hua-quan">太阳化权</span>
+        <span class="hua-tag hua-lu">巨门化禄</span>
+        <span class="hua-tag hua-ke">文曲化科</span>
+        <span class="hua-tag hua-ji">文昌化忌</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- READING CARDS -->
+  <div class="section-title">玄机子解盘</div>
+  <div class="reading-grid">
+    <div class="reading-card full highlight" data-num="一">
+      <div class="card-title">命格主轴</div>
+      <div class="card-stars-badge">结构先于断语</div>
+      <div class="card-body"><strong>此为虚构样例。</strong> 解读时先看命宫主星与三方四正，再以八字气势校准。若紫微显示表达、组织、资源整合能力较强，八字又见印比或食伤成势，则适合走长期积累、作品化、体系化路线。</div>
+      
+    </div>
+    <div class="reading-card" data-num="二">
+      <div class="card-title">事业取象</div>
+      <div class="card-stars-badge">以大限看阶段</div>
+      <div class="card-body">事业判断不宜只看官禄宫。需同时看命宫、财帛、迁移、福德与当前大限。若大限引动权科，常见为职责增加、公开表达、管理半径扩大；若忌星入关键宫，则先做流程、合同与现金流的防守。</div>
+      <div style="margin-top:16px;"><div class="prob-bar">
+                    <span class="prob-label">专业路线</span>
+                    <div class="prob-track"><div class="prob-fill" style="width:74%"></div></div>
+                    <span class="prob-pct">74%</span>
+                </div>
+<div class="prob-bar">
+                    <span class="prob-label">管理路线</span>
+                    <div class="prob-track"><div class="prob-fill" style="width:63%"></div></div>
+                    <span class="prob-pct">63%</span>
+                </div>
+<div class="prob-bar">
+                    <span class="prob-label">创业路线</span>
+                    <div class="prob-track"><div class="prob-fill" style="width:56%"></div></div>
+                    <span class="prob-pct">56%</span>
+                </div>
+</div>
+    </div>
+    <div class="reading-card teal-highlight" data-num="三">
+      <div class="card-title">关系模式</div>
+      <div class="card-stars-badge">看互动而非标签</div>
+      <div class="card-body">关系宫位宜结合福德与迁移。若夫妻宫见敏感星曜，未必代表关系差，更常见的是对边界、节奏、承诺方式要求更细。好的做法是把情绪判断翻译成可执行的沟通协议。</div>
+      
+    </div>
+    <div class="reading-card" data-num="四">
+      <div class="card-title">财务节奏</div>
+      <div class="card-stars-badge">先稳现金流</div>
+      <div class="card-body">财帛宫与田宅宫一起看资源沉淀。若财星动而库星弱，宜重视预算、税务、合同、长期资产配置；若库星强而行动星弱，则要避免只存量安全、不做增量探索。</div>
+      
+    </div>
+    <div class="reading-card full" data-num="五">
+      <div class="card-title">行动建议</div>
+      <div class="card-stars-badge">进德修业</div>
+      <div class="card-body"><em>进德修业，利涉大川。</em> 建议把年度目标拆成三类：可复利的技能、可沉淀的作品、可验证的人际协作。每三个月用事件反馈校准一次，不迷信单点断语。</div>
+      
+    </div>
+  </div>
+
+  <!-- HAND READING (OPTIONAL) -->
+  <div class="section-title">手相互证</div>
+  <div class="hand-section">
+    <div class="hand-grid"><div class="hand-card">
+        <div class="hand-card-title">掌纹样例</div>
+        <div class="hand-card-body">若用户提供手相照片，可用此处记录与命盘一致或冲突的取象。</div>
+        <div class="conflict-tag match">示例互证</div>
+      </div>
+<div class="hand-card">
+        <div class="hand-card-title">冲突处理</div>
+        <div class="hand-card-body">手相只作为现实状态的旁证，不反推出生盘。</div>
+        <div class="conflict-tag conflict">需反馈校准</div><div style="font-size:11px;color:var(--ivory-dim);margin-top:6px;line-height:1.7;">取舍：以用户真实经历与可验证事件优先。</div>
+      </div>
+<div class="hand-card">
+        <div class="hand-card-title">边界说明</div>
+        <div class="hand-card-body">不从手相或命盘给出医疗、法律、投资等确定性判断。</div>
+        
+      </div>
+</div>
+  </div>
+
+  <!-- CALIBRATION -->
+  <div class="calibration">
+    <div class="cal-title">校准问答</div>
+    <div class="cal-desc">当前盘准确度约 65-75%。以下问题的反馈可以把它推到 85% 以上。</div>
+    <div class="cal-questions">
+      <div class="cal-q">
+        <div class="cal-num">一</div>
+        <div class="cal-text">你在人生哪个阶段明显换过方向？<span>用于校准大限触发点。</span></div>
+      </div>
+<div class="cal-q">
+        <div class="cal-num">二</div>
+        <div class="cal-text">你更容易因机会过多而分散，还是因顾虑过多而延迟？<span>用于区分食伤、印星与忌星的表现。</span></div>
+      </div>
+<div class="cal-q">
+        <div class="cal-num">三</div>
+        <div class="cal-text">近三年最明显的变化发生在事业、关系、居住还是财务？<span>用于校准流年落宫。</span></div>
+      </div>
+<div class="cal-q">
+        <div class="cal-num">四</div>
+        <div class="cal-text">你做重大决定时更依赖长期规划还是现场直觉？<span>用于判断命宫与迁移宫的实际权重。</span></div>
+      </div>
+<div class="cal-q">
+        <div class="cal-num">五</div>
+        <div class="cal-text">哪些结论与你的真实经历不吻合？<span>不吻合处比吻合处更能校正命盘。</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-quote">进德修业<br>利涉大川</div>
+    <div class="footer-note">命盘为地形 · 行动为路径 · 结构化反思，不作确定性预言</div>
+  </div>
+
+</div>
+</body>
+</html>

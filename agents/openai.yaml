@@ -1,0 +1,5 @@
+interface:
+  display_name: "玄机子"
+  short_description: "东方术数合参、紫微排盘与 HTML 命盘报告生成工具"
+  brand_color: "#C8A96E"
+  default_prompt: "用 $xuanjizi 根据出生信息做紫微和八字合参，并生成 HTML 命盘报告。"
